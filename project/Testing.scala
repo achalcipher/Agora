@@ -20,8 +20,8 @@ object Testing {
     Seq(
       fork in PerformanceTest := false,
       parallelExecution in PerformanceTest := false,
-      scalaSource in PerformanceTest := baseDirectory.value / "modules/cli/src/test/scala/org/aossie/agora/performance")
-  
+      scalaSource in PerformanceTest := baseDirectory.value / "modules/cli/src/test/scala/org/aossie/agora/performance"
+    )
 
   lazy val testAllQuick = TaskKey[Unit]("test-all-quick")
 
