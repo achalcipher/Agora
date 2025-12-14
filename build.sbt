@@ -42,13 +42,19 @@ lazy val core = (project in file("modules/core"))
 lazy val cli = (project in file("modules/cli"))
   .configs(Testing.configs *)
   .settings(Testing.settings *)
+  .enablePlugins(GatlingPlugin)
   .dependsOn(
     core
   )
   .settings(
     commonSettings,
     crossScalaVersions := supportedScalaVersions,
-    name := "cli"
+    name := "cli",
+    // Gatling dependencies - compatible with both Scala 2.13 and 3
+    libraryDependencies ++= Seq(
+      "io.gatling.highcharts" % "gatling-charts-highcharts" % "3.10.5" % "test",
+      "io.gatling" % "gatling-test-framework" % "3.10.5" % "test"
+    )
   )
 
 lazy val commonSettings = Seq(
